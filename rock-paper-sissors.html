@@ -1,0 +1,206 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+  <title>Rock Paper Scissors</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial;
+    }
+
+    .heading{
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .move-icon {
+      height: 50px;
+    }
+
+    .move-button {
+      background-color: transparent;
+      border: 2px solid white;
+      width: 120px;
+      height: 120px;
+      border-radius: 60px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    .title {
+      font-size: 25px;
+      font-weight: bold;
+      margin-top: 50px;
+    }
+
+    .score {
+      margin-top: 40px;
+    }
+
+    .reset-score-button {
+      background-color: white;
+      border: none;
+      font-size: 15px;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <p class="heading">Rock Paper Scissors</p>
+
+  <button onclick="playerGame('Rock')" class="move-button"><img src="images/Rock-emoji.png" class="move-icon"></button>
+  <button onclick="playerGame('Paper')" class="move-button"><img src="images/paper-emoji.png"
+      class="move-icon"></button>
+  <button onclick="playerGame('Sissors')" class="move-button"><img src="images/Sissors-emoji.png"
+      class="move-icon"></button>
+
+  <p class="title"  id="result"></p>
+  <p id="moves" ></p>
+  <p id="score" class="score"></p>
+
+  <button onclick="
+reset();
+" class="reset-score-button">Reset score</button>
+
+
+  <script>
+
+    const score = JSON.parse(localStorage.getItem('score')) || {
+      win: 0,
+      loose: 0,
+      tie: 0
+    };
+
+    function reset(){
+      score.win=0;
+score.loose=0;
+score.tie=0;
+localStorage.removeItem('score');
+updateScore();
+    }
+
+    updateScore();
+
+    function pickComputerMove() {
+
+      const randomNumber = Math.random();
+      let computermove = '';
+
+      if (randomNumber >= 0 && randomNumber < 1 / 3) {
+        computermove = 'Rock';
+      }
+      else if (randomNumber >= 1 / 3 && randomNumber < 2 / 3) {
+        computermove = 'Paper';
+      }
+      else {
+        computermove = 'Sissors';
+      }
+
+      return computermove;
+    }
+
+    function playerGame(playerMove) {
+
+      const computermove = pickComputerMove();
+      let result = '';
+
+      if (playerMove === 'Sissors') {
+
+        if (computermove === 'Rock') {
+          result = 'you loose';
+        }
+        else if (computermove === 'Paper') {
+          result = 'you win';
+        }
+        else {
+          result = 'Tie';
+        }
+
+      }
+
+      else if (playerMove === 'Paper') {
+
+        if (computermove === 'Rock') {
+          result = 'you win';
+        }
+        else if (computermove === 'Paper') {
+          result = 'Tie';
+        }
+        else {
+          result = 'you loose';
+        }
+
+      }
+
+      else if (playerMove === 'Rock') {
+
+        if (computermove === 'Rock') {
+          result = 'Tie';
+        }
+        else if (computermove === 'Paper') {
+          result = 'you loose';
+        }
+        else {
+          result = 'you win';
+        }
+
+      }
+
+      if (result === 'you win') {
+        score.win += 1;
+      }
+      else if (result === 'you loose') {
+        score.loose += 1;
+      }
+      else {
+        score.tie += 1;
+      }
+
+      localStorage.setItem('score', JSON.stringify(score));//json.stringify helps to convert into string because the local storage only acceptss strings
+
+      //page refresh chesetappudu the score will start frm first soo we store the values in localstorage and next we get them
+
+
+      document.getElementById("result").innerHTML = result;
+
+      document.getElementById("moves").innerHTML =
+        `You
+      <img src="images/${playerMove}-emoji.png" class="move-icon">
+      <img src="images/${computermove}-emoji.png" class="move-icon">
+      Computer`;
+
+      winner();
+      updateScore();
+
+    }
+
+    function updateScore() {
+      document.getElementById("score").innerHTML =
+        `Wins: ${score.win} | Looses: ${score.loose} | Ties: ${score.tie}`;
+    }
+
+    function winner(){
+        let h2=document.createElement('h2')
+
+      if(score.win==10){
+        h2.textContent="You Won";
+        reset();
+      }
+      else if(score.loose==10){
+        h2.textContent="You lost";
+        reset();
+      }
+      document.body.appendChild(h2);
+      
+    }
+
+  </script>
+
+</body>
+
+</html>
